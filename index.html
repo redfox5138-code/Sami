@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SAMREEN — Timeless Presence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at top, #111 0%, #000 70%);
+    color: #d4af37;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Center container */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+/* Intro */
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    letter-spacing: 4px;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+}
+
+.intro p {
+    margin-top: 15px;
+    color: #aaa;
+    letter-spacing: 2px;
+    font-size: 14px;
+    opacity: 0;
+    animation: fadeIn 2s forwards 1s;
+}
+
+button {
+    margin-top: 40px;
+    padding: 14px 40px;
+    border: 1px solid #d4af37;
+    background: transparent;
+    color: #d4af37;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+button:hover {
+    background: #d4af37;
+    color: #000;
+}
+
+/* Reveal */
+.reveal {
+    display: none;
+}
+
+.reveal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    letter-spacing: 6px;
+    animation: glow 3s infinite alternate;
+}
+
+.reveal p {
+    margin-top: 20px;
+    color: #bbb;
+    letter-spacing: 2px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #d4af37; }
+    to { text-shadow: 0 0 30px #ffd700; }
+}
+
+/* Particles */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="container intro" id="intro">
+    <h1>WELCOME</h1>
+    <p>AN EXCLUSIVE EXPERIENCE</p>
+    <button onclick="enter()">ENTER EXPERIENCE</button>
+</div>
+
+<div class="container reveal" id="reveal">
+    <h2>SAMREEN</h2>
+    <p>Grace. Presence. Elegance.</p>
+</div>
+
+<script>
+/* Canvas particles */
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let particles = [];
+
+for (let i = 0; i < 120; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.5,
+        dx: (Math.random() - 0.5) * 0.3,
+        dy: (Math.random() - 0.5) * 0.3
+    });
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "#d4af37";
+        ctx.fill();
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+
+/* Transitions */
+function enter() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("reveal").style.display = "block";
+}
+</script>
+
+</body>
+</html>
